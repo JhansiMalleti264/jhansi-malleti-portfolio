@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/jhansi-portfolio",
+  basePath: "/jhansi-malleti-portfolio",
 
   productionBrowserSourceMaps: false,
 
