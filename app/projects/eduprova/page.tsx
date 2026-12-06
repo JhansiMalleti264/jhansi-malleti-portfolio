@@ -143,6 +143,13 @@ function VisualSection({
 }
 
 export default function EduprovaCaseStudyPage(): ReactNode {
+  const cover: CaseStudyVisual = {
+    title: "Eduprova Job Board cover",
+    image: "/eduprova/cover%20image.png",
+    alt: "Eduprova Job Board cover showing the job search experience",
+    width: 1672,
+    height: 941,
+  };
   const overview: CaseStudyVisual = {
     title: "Project Overview",
     image: "/eduprova/Project%20Overview%20img2.png",
@@ -177,6 +184,13 @@ export default function EduprovaCaseStudyPage(): ReactNode {
     alt: "Eduprova Job Board final user interface screens",
     width: 2880,
     height: 17664,
+  };
+  const footer: CaseStudyVisual = {
+    title: "Thank you",
+    image: "/eduprova/footer%20img15.png",
+    alt: "Eduprova case study thank-you and contact details",
+    width: 2880,
+    height: 1204,
   };
 
   return (
@@ -240,17 +254,7 @@ export default function EduprovaCaseStudyPage(): ReactNode {
                 </p>
               </div>
             </div>
-            {/* <div className="bg-background overflow-hidden">
-              <Image
-                src={assetPath("/eduprova/cover%20image.png")}
-                alt="Eduprova Job Board cover"
-                width={1672}
-                height={941}
-                sizes="(min-width: 1024px) 1120px, 100vw"
-                className="h-auto w-full"
-                priority
-              />
-            </div> */}
+            <CaseStudyImage visual={cover} priority />
           </div>
         </FadeIn>
 
@@ -304,6 +308,7 @@ export default function EduprovaCaseStudyPage(): ReactNode {
               aria-hidden="true"
             />
           </a>
+          <CaseStudyImage visual={footer} />
         </section>
 
         <div className="border-foreground/8 border-t pt-8">
