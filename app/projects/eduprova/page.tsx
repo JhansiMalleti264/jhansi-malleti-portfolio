@@ -143,13 +143,6 @@ function VisualSection({
 }
 
 export default function EduprovaCaseStudyPage(): ReactNode {
-  const cover: CaseStudyVisual = {
-    title: "Eduprova Job Board cover",
-    image: "/eduprova/cover%20image.png",
-    alt: "Eduprova Job Board cover showing the job search experience",
-    width: 1672,
-    height: 941,
-  };
   const overview: CaseStudyVisual = {
     title: "Project Overview",
     image: "/eduprova/Project%20Overview%20img2.png",
@@ -254,7 +247,6 @@ export default function EduprovaCaseStudyPage(): ReactNode {
                 </p>
               </div>
             </div>
-            <CaseStudyImage visual={cover} priority />
           </div>
         </FadeIn>
 
