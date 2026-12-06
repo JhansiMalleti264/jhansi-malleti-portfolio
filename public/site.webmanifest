@@ -2,13 +2,13 @@
   "name": "Jhansi Malleti",
   "short_name": "Jhansi",
   "description": "UI/UX Designer portfolio of Jhansi Malleti.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1c1a1a",
   "icons": [
     {
-      "src": "/jm-favicon.png",
+      "src": "jm-favicon.png",
       "sizes": "192x192",
       "type": "image/png"
     }

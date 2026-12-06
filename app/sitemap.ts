@@ -2,15 +2,22 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/metadata";
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url;
+const routes = [
+  "/",
+  "/about/",
+  "/projects/",
+  "/projects/eduprova/",
+  "/projects/netmirror/",
+  "/projects/vayro/",
+] as const;
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  return routes.map((route) => ({
+    url: new URL(route.replace(/^\/+/, ""), `${siteConfig.url}/`).toString(),
+    lastModified,
+    changeFrequency: "weekly",
+    priority: route === "/" ? 1 : 0.7,
+  }));
 }

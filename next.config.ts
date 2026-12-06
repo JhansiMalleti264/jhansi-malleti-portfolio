@@ -1,9 +1,11 @@
 
 import type { NextConfig } from "next";
+import { BASE_PATH } from "./lib/paths";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/jhansi-malleti-portfolio",
+  basePath: BASE_PATH,
+  trailingSlash: true,
 
   productionBrowserSourceMaps: false,
 

@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import { HeroCtas } from "./hero-ctas";
 import { FadeIn, ScaleUnblur } from "@/components/ui/motion-primitives";
 import { PortraitMorph } from "./portrait-morph";
+import { assetPath } from "@/lib/paths";
 
-const PORTRAIT_SRC = "/jhansi.webp";
-const PORTRAIT_HOVER_SRC = "/jhansi_wave.webp";
+const PORTRAIT_SRC = assetPath("/jhansi.webp");
+const PORTRAIT_HOVER_SRC = assetPath("/jhansi_wave.webp");
 
 export function Hero(): ReactNode {
   return (

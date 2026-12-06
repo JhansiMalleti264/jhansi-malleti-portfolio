@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { createMetadata } from "@/lib/metadata";
+import { assetPath } from "@/lib/paths";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { Projects } from "@/components/projects/projects";
 
@@ -80,7 +81,7 @@ export default function NetMirrorCaseStudyPage(): ReactNode {
             </div>
             <div className="bg-background overflow-hidden">
               <Image
-                src="/netmirror/cover.jpg"
+                src={assetPath("/netmirror/cover.jpg")}
                 alt="NetMirror OTT platform project cover"
                 width={1200}
                 height={675}
@@ -105,7 +106,7 @@ export default function NetMirrorCaseStudyPage(): ReactNode {
             {visuals.map((visual, index) => (
               <div key={visual.name} className="overflow-hidden">
                 <Image
-                  src={`/netmirror/${visual.name}`}
+                  src={assetPath(`/netmirror/${visual.name}`)}
                   alt={`NetMirror project design visual ${index + 1}`}
                   width={visual.width}
                   height={visual.height}

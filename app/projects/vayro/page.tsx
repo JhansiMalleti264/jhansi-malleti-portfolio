@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Projects } from "@/components/projects/projects";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { createMetadata } from "@/lib/metadata";
+import { assetPath } from "@/lib/paths";
 
 const PROTOTYPE_URL =
   "https://www.figma.com/proto/tCEOIWD9Phm4lsUhPRZTge/VAYRO-Website?node-id=237-362&t=iWc7FqklioAPUTw7-1";
@@ -151,7 +152,7 @@ function CaseStudyImage({
   return (
     <div className="bg-background overflow-hidden">
       <Image
-        src={visual.image}
+        src={assetPath(visual.image)}
         alt={visual.alt}
         width={visual.width}
         height={visual.height}
@@ -231,7 +232,7 @@ export default function VayroCaseStudyPage(): ReactNode {
             <div className="flex flex-col gap-4">
               {/* <div className="border-foreground/10 inline-flex w-fit items-center overflow-hidden rounded-xl border bg-black">
                 <Image
-                  src="/VAYRO/vayro%20logo.png"
+                  src={assetPath("/VAYRO/vayro%20logo.png")}
                   alt="VAYRO logo"
                   width={624}
                   height={406}
@@ -283,7 +284,7 @@ export default function VayroCaseStudyPage(): ReactNode {
 
             <div className="bg-background overflow-hidden">
               <Image
-                src="/VAYRO/project%20cover.webp"
+                src={assetPath("/VAYRO/project%20cover.webp")}
                 alt="VAYRO premium bags e-commerce experience cover"
                 width={1672}
                 height={941}

@@ -4,6 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { SKILL_GROUPS } from "@/components/about/skills";
+import { assetPath } from "@/lib/paths";
 
 type Chip = {
   label: string;
@@ -336,7 +337,7 @@ function ChipPill({ chip }: { chip: Chip }): ReactNode {
       >
         {chip.iconUrl ? (
           <img
-            src={chip.iconUrl}
+            src={assetPath(chip.iconUrl)}
             alt=""
             width={18}
             height={18}

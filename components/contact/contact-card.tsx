@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { RESUME_URL } from "@/lib/config";
+import { assetPath } from "@/lib/paths";
 import { ContactCardCtas } from "./contact-card-ctas";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { ShaderFlow } from "../shaders/shader-flow";
@@ -49,12 +50,12 @@ export function ContactCard(): ReactNode {
                   <SocialIcon
                     href="https://www.linkedin.com/in/jhansi-malleti-58666a259"
                     label="LinkedIn"
-                    imageSrc="/linkedin.svg"
+                    imageSrc={assetPath("/linkedin.svg")}
                   />
                   <SocialIcon
                     href="https://www.behance.net/jhansimalleti"
                     label="Behance"
-                    imageSrc="/behance.svg"
+                    imageSrc={assetPath("/behance.svg")}
                   />
                   <SocialIcon
                     href={RESUME_URL}

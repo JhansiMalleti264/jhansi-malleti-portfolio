@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { assetPath } from "@/lib/paths";
 
 type Entry = {
   company: string;
@@ -158,7 +159,7 @@ function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
     >
       {entry.logo ? (
         <Image
-          src={entry.logo}
+          src={assetPath(entry.logo)}
           alt=""
           width={48}
           height={48}

@@ -11,6 +11,7 @@ import Link from "next/link";
 
 import { DottedPattern } from "@/components/ui/dotted-pattern";
 import { FadeIn } from "@/components/ui/motion-primitives";
+import { assetPath } from "@/lib/paths";
 
 type Project = {
   id: string;
@@ -160,7 +161,7 @@ function ProjectCard({
         <div className="project-card__image-inner">
           {project.image ? (
             <Image
-              src={project.image}
+              src={assetPath(project.image)}
               alt={project.imageAlt}
               fill
               sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { assetPath, BASE_PATH } from "./paths";
 
 export const siteConfig = {
   name: "Jhansi Malleti",
   description:
     "UI/UX Designer passionate about creating intuitive, meaningful, and visually engaging digital experiences.",
-  url: "https://example.com",
-  ogImage: "/og-image.png",
+  url: `https://jhansimalleti264.github.io${BASE_PATH}`,
+  ogImage: "/jhansi.webp",
   creator: "Jhansi Malleti",
   authors: [
     {
@@ -47,20 +48,18 @@ export const baseMetadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "/",
+    canonical: `${siteConfig.url}/`,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
+    url: `${siteConfig.url}/`,
     title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,
     images: [
       {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
+        url: assetPath(siteConfig.ogImage),
         alt: siteConfig.name,
       },
     ],
@@ -69,15 +68,15 @@ export const baseMetadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
+    images: [assetPath(siteConfig.ogImage)],
     creator: siteConfig.creator,
   },
   icons: {
-    icon: "/jm-favicon.png",
-    shortcut: "/jm-favicon.png",
-    apple: "/jm-favicon.png",
+    icon: assetPath("/jm-favicon.png"),
+    shortcut: assetPath("/jm-favicon.png"),
+    apple: assetPath("/jm-favicon.png"),
   },
-  manifest: "/site.webmanifest",
+  manifest: assetPath("/site.webmanifest"),
 };
 
 export function createMetadata({
@@ -93,14 +92,15 @@ export function createMetadata({
   image?: string;
   noIndex?: boolean;
 }): Metadata {
-  const url = `${siteConfig.url}${path}`;
+  const route = path.replace(/^\/+|\/+$/g, "");
+  const url = new URL(route ? `${route}/` : "", `${siteConfig.url}/`).toString();
   const ogImage = image ?? siteConfig.ogImage;
 
   return {
     title,
     description,
     alternates: {
-      canonical: path,
+      canonical: url,
     },
     openGraph: {
       title: title ?? siteConfig.name,
@@ -108,9 +108,7 @@ export function createMetadata({
       url,
       images: [
         {
-          url: ogImage,
-          width: 1200,
-          height: 630,
+          url: assetPath(ogImage),
           alt: title ?? siteConfig.name,
         },
       ],
@@ -118,7 +116,7 @@ export function createMetadata({
     twitter: {
       title: title ?? siteConfig.name,
       description: description ?? siteConfig.description,
-      images: [ogImage],
+      images: [assetPath(ogImage)],
     },
     ...(noIndex && {
       robots: {

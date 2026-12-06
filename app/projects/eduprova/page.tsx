@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { createMetadata } from "@/lib/metadata";
+import { assetPath } from "@/lib/paths";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { Projects } from "@/components/projects/projects";
 
@@ -103,7 +104,7 @@ function CaseStudyImage({
   return (
     <div className="bg-background overflow-hidden">
       <Image
-        src={visual.image}
+        src={assetPath(visual.image)}
         alt={visual.alt}
         width={visual.width}
         height={visual.height}
@@ -241,7 +242,7 @@ export default function EduprovaCaseStudyPage(): ReactNode {
             </div>
             {/* <div className="bg-background overflow-hidden">
               <Image
-                src="/eduprova/cover%20image.png"
+                src={assetPath("/eduprova/cover%20image.png")}
                 alt="Eduprova Job Board cover"
                 width={1672}
                 height={941}

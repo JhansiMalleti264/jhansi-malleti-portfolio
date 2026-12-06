@@ -104,6 +104,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ├── lib/
 │   ├── config.ts                    # Site config
 │   ├── metadata.ts                  # SEO metadata utilities
+│   ├── paths.ts                     # GitHub Pages base path and public asset URLs
 │   └── motion.tsx                   # Motion components & hooks
 └── public/
     ├── josh.webp                    # Default portrait
@@ -122,7 +123,7 @@ Edit `lib/metadata.ts` to update:
 - Social media handles
 - Keywords and authors
 
-The default `siteConfig.url` is `https://example.com` — replace it with your production URL before deploying so OpenGraph and the sitemap emit correct absolute URLs.
+`siteConfig.url` is set to the GitHub Pages deployment URL. Update it in `lib/metadata.ts` if you deploy this portfolio elsewhere. Public assets should use `assetPath()` from `lib/paths.ts` so their URLs include the configured GitHub Pages base path.
 
 ### 2. Replace Brand & Portrait
 
