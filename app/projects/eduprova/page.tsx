@@ -14,7 +14,7 @@ export const metadata: Metadata = createMetadata({
   description:
     "A UI/UX case study for the Eduprova Job Board experience, designed to help users discover and explore career opportunities.",
   path: "/projects/eduprova",
-  image: "/eduprova/cover%20image.png",
+  // image: "/eduprova/cover%20image.png",
 });
 
 type CaseStudyVisual = {
